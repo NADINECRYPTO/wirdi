@@ -1,0 +1,44 @@
+name: Wirdi import and validation
+on:
+  push:
+    branches: ['feat/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import audited source
+        if: hashFiles('app/build.gradle.kts') == ''
+        run: |
+          echo '646c5cd6b75a65ba9ed84b16d9d3621cacd7fe3964c5cd10345dd7aa3c7863f4  Wirdi-source.zip' | sha256sum -c -
+          unzip -o Wirdi-source.zip
+          chmod +x gradlew
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app docs gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties README.md .gitattributes
+          git commit -m 'feat: import audited Wirdi Android project'
+          git push origin HEAD:${GITHUB_REF_NAME}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wirdi-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-reports
+          path: app/build/reports/
