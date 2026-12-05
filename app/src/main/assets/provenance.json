@@ -1,0 +1,19 @@
+{
+  "source": "https://api.quranpedia.net/dumps/mushafs-4.json.gz",
+  "version": "2026-12-01",
+  "sha256": "cfbc5fa19d88f4b362620a4db39929a1c71a0d63b3faea6193f73980764b54c1",
+  "font": "https://quranpedia.net/assets/fonts/arabic/UthmanicWarsh-v-3.0.woff2",
+  "fontSha256": "ff733afe440826e79fb7bf7641ed80a47873a31968bc9e73cea328f35c79f06a",
+  "riwaya": "Warsh an Nafi",
+  "tariqa": "Non explicitée dans le dump ; aucune tariqa inférée",
+  "numbering": {
+    "id": 2,
+    "name": "المدني الأخير"
+  },
+  "surahs": 114,
+  "ayahs": 6214,
+  "reciters": 17,
+  "collections": 17,
+  "manifest": "https://api.quranpedia.net/dumps/manifest.json",
+  "builtAt": "2026-12-01T03:31:20+00:00"
+}

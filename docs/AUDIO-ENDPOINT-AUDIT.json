@@ -1,0 +1,138 @@
+[
+  {
+    "id": "mp3quran:104:104",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/muhammad-iraoui/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "450485"
+  },
+  {
+    "id": "mp3quran:115:210",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r2/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "915283"
+  },
+  {
+    "id": "mp3quran:118:120",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/mahmoud-husary/r3/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "438192"
+  },
+  {
+    "id": "mp3quran:134:134",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/muhammad-saayed/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "546048"
+  },
+  {
+    "id": "mp3quran:14:14",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/yassen-jazairi/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "362931"
+  },
+  {
+    "id": "mp3quran:16:16",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "429698"
+  },
+  {
+    "id": "mp3quran:178:178",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "263068"
+  },
+  {
+    "id": "mp3quran:21199:10920",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/abdelmoujib-benkirane/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "1390945"
+  },
+  {
+    "id": "mp3quran:21204:10926",
+    "surah": 114,
+    "url": "https://server15.mp3quran.net/m-gharbi/Rewayat-Warsh-A-n-Nafi/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "684891"
+  },
+  {
+    "id": "mp3quran:26:26",
+    "surah": 112,
+    "url": "https://cdn.mp3quran.net/audio/rachid-ifrad/r1/112.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "218952"
+  },
+  {
+    "id": "mp3quran:264:264",
+    "surah": 112,
+    "url": "https://cdn.mp3quran.net/audio/younes-souilass/r1/112.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "410378"
+  },
+  {
+    "id": "mp3quran:265:301",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/ahmad-deeban/r7/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "1707700"
+  },
+  {
+    "id": "mp3quran:27:27",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/rachid-belalia/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "263118"
+  },
+  {
+    "id": "mp3quran:305:317",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/hicham-lharraz/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "526165"
+  },
+  {
+    "id": "mp3quran:307:319",
+    "surah": 112,
+    "url": "https://cdn.mp3quran.net/audio/abdelaziz-sheim/r1/112.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "127728"
+  },
+  {
+    "id": "mp3quran:51:52",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "202136"
+  },
+  {
+    "id": "mp3quran:80:80",
+    "surah": 114,
+    "url": "https://cdn.mp3quran.net/audio/omar-kazabri/r1/114.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "length": "466372"
+  }
+]
