@@ -18,8 +18,8 @@ class DeviceSmokeTest {
     @Test fun warshAssetsAreCompleteAndSourceIsUnchanged() {
         val q=Assets.quran(context)
         assertEquals(114,q.surahs.size);assertEquals(6214,q.surahs.sumOf {it.verses.size})
-        val bytes=context.assets.open("warsh.json.gz").use {it.readBytes()}
-        assertEquals("cfbc5fa19d88f4b362620a4db39929a1c71a0d63b3faea6193f73980764b54c1",MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)})
+        val bytes=context.assets.open("warsh.json").use {it.readBytes()}
+        assertEquals("a23abd7ee5b01333eefb639784fea75e4e9fdba716b9132f0d51f0681a84d18d",MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)})
         q.surahs.forEach {s->assertEquals((1..s.verses.size).toList(),s.verses.map {it.number})}
     }
     @Test fun catalogContainsOnlyDocumentedWarshCollections() {
