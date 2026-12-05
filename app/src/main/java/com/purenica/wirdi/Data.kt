@@ -8,7 +8,6 @@ import androidx.room.*
 import kotlinx.coroutines.flow.*
 import org.json.*
 import java.time.*
-import java.util.zip.GZIPInputStream
 
 val Context.settings by preferencesDataStore("settings")
 class WirdiApp : Application() {
@@ -33,7 +32,8 @@ data class Collection(val id: String, val name: String, val arabic: String, val 
 data class Quran(val bismillah: String, val surahs: List<Surah>)
 object Assets {
     fun quran(context: Context): Quran {
-        val root = JSONObject(GZIPInputStream(context.assets.open("warsh.json.gz")).bufferedReader().use { it.readText() }).getJSONObject("data")
+        // Android's asset merger expands the source .gz to warsh.json without changing JSON bytes.
+        val root = JSONObject(context.assets.open("warsh.json").bufferedReader().use { it.readText() }).getJSONObject("data")
         require(root.getInt("id") == 4 && root.getJSONObject("rawi").getInt("id") == 2)
         val s = root.getJSONArray("surahs")
         return Quran(root.getString("bismillah"), List(s.length()) { i ->
