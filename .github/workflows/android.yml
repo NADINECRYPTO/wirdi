@@ -1,7 +1,8 @@
-name: Wirdi import and validation
+name: Android validation
 on:
   push:
-    branches: ['feat/**']
+    branches: [main, 'feat/**']
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,21 +10,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Import audited source
-        if: hashFiles('app/build.gradle.kts') == ''
-        run: |
-          echo '646c5cd6b75a65ba9ed84b16d9d3621cacd7fe3964c5cd10345dd7aa3c7863f4  Wirdi-source.zip' | sha256sum -c -
-          unzip -o Wirdi-source.zip
-          chmod +x gradlew
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app docs gradle gradlew gradlew.bat build.gradle.kts settings.gradle.kts gradle.properties README.md .gitattributes
-          git commit -m 'feat: import audited Wirdi Android project'
-          git push origin HEAD:${GITHUB_REF_NAME}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -42,3 +30,30 @@ jobs:
         with:
           name: validation-reports
           path: app/build/reports/
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: chmod +x gradlew
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-test-reports
+          path: app/build/reports/androidTests/
