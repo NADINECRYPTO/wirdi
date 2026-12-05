@@ -29,3 +29,5 @@ Audio : API officielle MP3Quran v3, vérifiée le 5 décembre 2026. https://www.
 | Abdelaziz sheim | عبدالعزيز سحيم | 319 | Non documentée / غير موثقة | 16/114 |
 | Abdulbasit Abdulsamad | عبدالباسط عبدالصمد | 52 | Non documentée / غير موثقة | 114/114 |
 | Omar Al-Qazabri | عمر القزابري | 80 | Non documentée / غير موثقة | 114/114 |
+
+Le fichier gzip est automatiquement décompressé en `warsh.json` lors de la fusion des assets Android. L’empreinte du JSON dans l’APK est `a23abd7ee5b01333eefb639784fea75e4e9fdba716b9132f0d51f0681a84d18d` ; ses octets sont identiques à ceux de la source officielle décompressée.
